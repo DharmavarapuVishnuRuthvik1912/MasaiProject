@@ -1,0 +1,35 @@
+name: Generate Data and Outputs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run full pipeline
+        run: |
+          pip install -r requirements.txt
+          python generate_data.py
+          python part_a.py
+          python part_b.py
+          python part_c.py
+          python part_d_tasks.py
+          python copilot.py
+
+      - name: Push generated folders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data outputs
+          git commit -m "Add generated data and outputs"
+          git push
