@@ -1,4 +1,4 @@
-"""Part B — Churn Prediction You Can Trust."""
+"Part B — Churn Prediction You Can Trust."
 import os
 import joblib
 import numpy as np
@@ -24,8 +24,8 @@ from features import ALL_FEATURES, CATEGORICAL_FEATURES, NUMERIC_FEATURES, build
 
 CLEAN_DIR = os.path.join("data", "clean")
 OUT_DIR = "outputs"
-COST_FN = 1200  # missed churner
-COST_FP = 300   # needless retention offer
+COST_FN = 1200  
+COST_FP = 300   
 
 
 def make_preprocessor(num_cols: list[str], cat_cols: list[str]) -> ColumnTransformer:
