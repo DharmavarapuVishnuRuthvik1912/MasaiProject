@@ -1,4 +1,4 @@
-"""Part A — Data Foundation: Audit, Clean, Store, and Query."""
+"Part A — Data Foundation: Audit, Clean, Store, and Query."
 import os
 import shutil
 import sqlite3
@@ -13,8 +13,8 @@ SQL_PATH = os.path.join("sql", "queries.sql")
 
 
 def audit_table(df: pd.DataFrame, name: str) -> None:
-    """Print shape, dtypes, and missing-value counts/percentages for a raw table."""
-    print(f"\n=== AUDIT: {name} ===")
+    "Print shape, dtypes, and missing-value counts/percentages for a raw table."
+    print(f"\n AUDIT: {name} ")
     print(f"Shape: {df.shape[0]} rows x {df.shape[1]} columns")
     summary = pd.DataFrame({
         "dtype": df.dtypes.astype(str),
@@ -32,7 +32,7 @@ def main() -> None:
     rech_raw = pd.read_csv(os.path.join(RAW_DIR, "recharges.csv"))
     plans_raw = pd.read_csv(os.path.join(RAW_DIR, "plans.csv"))
 
-    # 1. Audit raw tables
+    #  Audit raw tables
     audit_table(subs_raw, "subscribers.csv")
     audit_table(rech_raw, "recharges.csv")
 
@@ -63,7 +63,7 @@ def main() -> None:
     print("recharges distinct raw status spellings:", int(rech_raw["status"].nunique(dropna=True)))
     print("recharges orphan subscriber_id rows:", int(orphan_recharges))
 
-    # 2. Clean subscribers (leave missing values unfilled)
+    #  Clean subscribers (leave missing values unfilled)
     subs = subs_raw.drop_duplicates().copy()
 
     city_map = {
@@ -96,7 +96,7 @@ def main() -> None:
     print("Missing payment_mode:", int(subs["payment_mode"].isna().sum()))
     print(f"Churned subscribers: {int(subs['churned'].sum())} ({subs['churned'].mean()*100:.2f}%)")
 
-    # 3. Clean recharges
+    #  Clean recharges
     rech = rech_raw.drop_duplicates().copy()
     rech = rech[rech["subscriber_id"].isin(subs["subscriber_id"])].copy()
     rech["status"] = rech["status"].astype(str).str.strip().str.lower()
@@ -119,7 +119,7 @@ def main() -> None:
     rech.to_csv(os.path.join(CLEAN_DIR, "recharges.csv"), index=False)
     shutil.copyfile(os.path.join(RAW_DIR, "plans.csv"), os.path.join(CLEAN_DIR, "plans.csv"))
 
-    # 4. Store in SQLite and execute queries from sql/queries.sql
+    #  Store in SQLite and execute queries from sql/queries.sql
     if os.path.exists(DB_PATH):
         os.remove(DB_PATH)
     with sqlite3.connect(DB_PATH) as conn:
