@@ -1,0 +1,11 @@
+python -m venv .venv
+source .venv/bin/activate
+pip install pandas==3.1.1 numpy==2.4.6 scikit-learn==1.9.1 joblib==1.6.0 pydantic==2.14.4 langchain-core==1.8.4 chromadb==1.5.9 requests==2.32.3
+pip freeze > requirements.txt
+
+python generate_data.py
+python part_a.py
+python part_b.py
+python part_c.py
+python part_d_tasks.py
+python copilot.py
